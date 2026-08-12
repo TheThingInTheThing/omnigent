@@ -236,6 +236,11 @@ wrangler deploy --var UPSTREAM_URL:https://your-omnigent-server
 # → https://omnigent-daytona-relay.<your-subdomain>.workers.dev
 ```
 
+The relay preserves a base path in `UPSTREAM_URL` (e.g.
+`https://your-omnigent-server/omnigent`): an incoming `/health` is
+forwarded to `/omnigent/health`, so a server mounted under a prefix works
+without extra configuration.
+
 Point `sandbox.daytona.server_url` at the printed `*.workers.dev` URL.
 For a non-allowlisted model endpoint, deploy a second copy
 (`name = "omnigent-llm-relay"`, `UPSTREAM_URL` = your gateway) and

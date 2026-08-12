@@ -17,8 +17,17 @@ export default {
     }
     const upstream = new URL(env.UPSTREAM_URL);
     const incoming = new URL(request.url);
-    // Preserve path + query; swap only the origin to the real server.
-    upstream.pathname = incoming.pathname;
+    // Preserve any base path in UPSTREAM_URL (an Omnigent server can be
+    // mounted under a path prefix, e.g. https://host/omnigent) and only
+    // swap the origin. Join the configured prefix with the incoming path
+    // instead of overwriting it, and drop a trailing slash from the base so
+    // /health reaches /omnigent/health, not /omnigent/health/.
+    const base = upstream.pathname.replace(/\/+$/, "");
+    const joined =
+      base === "" || incoming.pathname.startsWith(base + "/")
+        ? incoming.pathname
+        : `${base}${incoming.pathname}`;
+    upstream.pathname = joined === "" ? "/" : joined;
     upstream.search = incoming.search;
     // Reconstruct the request against the upstream origin. Passing the
     // original `request` as init copies method, headers (incl.
