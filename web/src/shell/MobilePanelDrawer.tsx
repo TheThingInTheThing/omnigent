@@ -67,7 +67,10 @@ export function MobilePanelDrawer({
       data-collapsed={!open || undefined}
       inert={!open}
     >
-      <header className="flex shrink-0 items-center justify-between border-border border-b px-4 py-2">
+      <header
+        className="flex shrink-0 items-center justify-between border-border border-b px-4 py-2"
+        style={{ paddingTop: "var(--omnigent-safe-top, 0px)" }}
+      >
         <h2 className="font-medium text-ui">{title}</h2>
         <Button type="button" variant="ghost" size="icon-sm" aria-label="Close" onClick={onClose}>
           <XIcon className="size-4" />
